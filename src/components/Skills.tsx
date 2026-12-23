@@ -1,55 +1,65 @@
 import { motion } from 'framer-motion'
 
-const skills = [
-  'Editorial Photography',
-  'Portrait Photography',
-  'Documentary',
-  'Commercial Campaigns',
-  'Art Direction',
-  'Visual Storytelling',
-  'Photo Editing',
-  'Creative Direction',
+const skillGroups = [
+  {
+    title: 'Backend & architecture',
+    skills: ['REST APIs', 'API design', 'Microservices', 'Distributed systems', 'Event-driven architecture', 'Automation'],
+  },
+  {
+    title: 'Languages',
+    skills: ['Python', 'Golang', 'SQL', 'JavaScript', 'PHP', 'Dart'],
+  },
+  {
+    title: 'Cloud & delivery',
+    skills: ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Linux', 'Terraform', 'GitHub Actions'],
+  },
+  {
+    title: 'Data & machine learning',
+    skills: ['MySQL', 'MongoDB', 'Kafka', 'PyTorch', 'scikit-learn', 'Feature engineering'],
+  },
+  {
+    title: 'Security & networking',
+    skills: ['Network security', 'Vulnerability analysis', 'VPN/IPsec', 'ACLs', 'Intrusion detection', 'TCP/IP'],
+  },
+  {
+    title: 'Engineering practice',
+    skills: ['Technical documentation', 'Requirements analysis', 'Postman', 'Stakeholder collaboration', 'Iterative delivery'],
+  },
 ]
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.8, ease: 'easeOut' }
-}
 
 export function Skills() {
   return (
-    <section id="skills" className="section-padding bg-[#0d0d0d]">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Title */}
-        <motion.div {...fadeInUp} className="mb-16">
-          <span className="text-sm text-gray-500 tracking-widest uppercase">Expertise</span>
-          <div className="w-6 h-px bg-gray-600 mt-2" />
+    <section id="expertise" className="section-padding border-y border-border bg-card/30">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          className="mb-10 md:mb-14"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55 }}
+        >
+          <p className="section-eyebrow">Technical toolkit</p>
+          <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">Tools for the full stack.</h2>
         </motion.div>
 
-        <motion.h2
-          {...fadeInUp}
-          className="font-display text-[10vw] lg:text-section leading-none tracking-tight mb-12 lg:mb-20"
-        >
-          SKILLS
-        </motion.h2>
-
-        {/* Skills List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4 lg:gap-y-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="border-b border-gray-800 pb-4"
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
+          {skillGroups.map((group, index) => (
+            <motion.article
+              key={group.title}
+              className="bg-background p-5 md:p-6"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.4, delay: index * 0.04 }}
             >
-              <span className="text-lg md:text-xl lg:text-2xl text-gray-300 font-light">
-                {skill}
-              </span>
-            </motion.div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">0{index + 1}</span>
+              <h3 className="mt-4 text-sm font-semibold">{group.title}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li key={skill} className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">{skill}</li>
+                ))}
+              </ul>
+            </motion.article>
           ))}
         </div>
       </div>

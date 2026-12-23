@@ -1,128 +1,74 @@
 import { useState } from 'react'
-import { useActiveSection } from '@/hooks/useActiveSection'
-import { useScrollVisibility } from '@/hooks/useScrollVisibility'
-import { cn } from '@/lib/utils'
+import { ArrowUpRight } from 'lucide-react'
 
 const navItems = [
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'expertise', label: 'Expertise' },
   { id: 'education', label: 'Education' },
-  { id: 'writing', label: 'Writing' },
-  { id: 'speaking', label: 'Speaking' },
-]
-
-const socialLinks = [
-  { label: 'Mail', href: 'mailto:bruce@banner.com' },
-  { label: 'Instagram', href: 'https://instagram.com' },
-  { label: 'Vimeo', href: 'https://vimeo.com' },
 ]
 
 export function Navigation() {
-  const activeSection = useActiveSection()
-  const isVisible = useScrollVisibility()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-      setMobileMenuOpen(false)
-    }
-  }
-
   return (
-    <>
-      {/* Mobile Header - Only visible on mobile */}
-      <div className="fixed top-0 left-0 right-0 z-50 p-6 flex justify-between items-start md:hidden">
-        {/* Menu Button - Left */}
-        <div className="relative">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#home" className="group flex flex-col leading-tight" aria-label="Oluwaseyi Ogunjinmi, home">
+          <span className="font-display text-sm font-semibold tracking-wide">Oluwaseyi Ogunjinmi</span>
+          <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Software engineer</span>
+        </a>
+
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href="https://linkedin.com/in/oluwaseyi-ogunjinmi-405055216/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary sm:inline-flex"
+          >
+            LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href="mailto:eniolaoluwaseyi95@gmail.com" className="hidden rounded-full border border-border px-4 py-2 text-xs transition-colors hover:border-primary/60 hover:text-primary md:inline-flex">
+            Contact
+          </a>
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-sm text-white mix-blend-difference"
+            type="button"
+            className="rounded-full border border-border px-4 py-2 text-xs lg:hidden"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? 'Close' : 'Menu'}
           </button>
+        </div>
+      </div>
 
-          {/* Mobile Menu Dropdown */}
-          <div
-            className={cn(
-              'flex flex-col items-start gap-3 mt-6 transition-all duration-300',
-              mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
-            )}
-          >
+      {mobileMenuOpen && (
+        <nav id="mobile-navigation" className="border-t border-border bg-background px-5 py-4 lg:hidden" aria-label="Mobile navigation">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={cn(
-                  'text-sm text-white mix-blend-difference transition-all duration-300 relative py-1',
-                  'hover:opacity-60',
-                  activeSection === item.id && 'after:absolute after:bottom-0 after:left-0 after:w-full after:h-px after:bg-white'
-                )}
+                href={`#${item.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
+            <a href="mailto:eniolaoluwaseyi95@gmail.com" className="rounded-lg px-3 py-2 text-sm text-primary">Get in touch</a>
           </div>
-        </div>
-
-        {/* Social Links - Right (Mobile) */}
-        <div className="flex items-center gap-4">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('mailto') ? undefined : '_blank'}
-              rel={link.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-              className="text-sm text-white mix-blend-difference hover:opacity-60 transition-opacity"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Desktop Social Links - Fixed Top Right (hidden on mobile) */}
-      <div className="hidden md:block fixed top-0 right-0 z-50 p-6 md:p-10">
-        <div className="flex items-center gap-6 justify-end">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('mailto') ? undefined : '_blank'}
-              rel={link.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-              className="text-sm text-white mix-blend-difference hover:opacity-60 transition-opacity"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Desktop Navigation Items - Fixed Bottom Right (hidden on mobile) */}
-      <nav 
-        className={cn(
-          'hidden md:block fixed bottom-0 right-0 z-50 p-6 md:p-10 transition-all duration-500',
-          isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'
-        )}
-      >
-        <div className="flex flex-col items-end gap-3">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={cn(
-                'text-sm text-white mix-blend-difference transition-all duration-300 relative py-1',
-                'hover:opacity-60',
-                activeSection === item.id && 'after:absolute after:bottom-0 after:left-0 after:w-full after:h-px after:bg-white'
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </nav>
-    </>
+        </nav>
+      )}
+    </header>
   )
 }

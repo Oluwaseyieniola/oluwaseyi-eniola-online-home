@@ -1,127 +1,51 @@
 import { motion } from 'framer-motion'
-
-const contacts = [
-  { label: 'UNITED STATES', type: 'location', link: '#' },
-  { label: 'UNITED KINGDOM', type: 'location', link: '#' },
-]
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.8, ease: 'easeOut' }
-}
+import { ArrowUpRight } from 'lucide-react'
 
 export function Contact() {
   return (
-    <section id="contact" className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Label */}
-        <motion.div {...fadeInUp} className="mb-16">
-          <span className="text-sm text-gray-500 tracking-widest uppercase">Contact</span>
-          <div className="w-6 h-px bg-gray-600 mt-2" />
-        </motion.div>
-
-        {/* Giant Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 60 }}
+    <section id="contact" className="section-padding border-t border-border bg-card/30">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          className="rounded-3xl border border-border bg-background p-6 md:p-10 lg:p-14"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className="font-display text-[12vw] lg:text-hero leading-none tracking-tight mb-8"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55 }}
         >
-          Get in touch
-        </motion.h2>
-
-        <motion.div
-          {...fadeInUp}
-          className="w-full h-px bg-gray-700 mb-12 lg:mb-16"
-        />
-
-        {/* Informal Text */}
-        <motion.div
-          {...fadeInUp}
-          className="mb-12 lg:mb-16 max-w-2xl"
-        >
-          <h3 className="text-xl md:text-2xl lg:text-3xl text-white font-light leading-tight mb-4">
-            I'M NOTORIOUSLY<br />
-            SLOW AT GETTING<br />
-            BACK TO EMAILS
-          </h3>
-          <p className="text-sm text-gray-500 tracking-widest uppercase">
-            IN A HURRY? PLEASE CONTACT MY AWESOME PRODUCERS
-          </p>
-        </motion.div>
-
-        {/* Contact Links */}
-        <div className="space-y-0 max-w-2xl">
-          {contacts.map((contact, index) => (
-            <motion.a
-              key={contact.label}
-              href={contact.link}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="flex items-center justify-between border-t border-gray-800 py-5 md:py-6 group hover:bg-gray-900/30 transition-colors px-4 -mx-4"
-            >
-              <span className="text-sm text-gray-400 tracking-widest">
-                {contact.label}
-              </span>
-              <span className="text-gray-500 group-hover:text-white transition-colors">
-                ↗
-              </span>
-            </motion.a>
-          ))}
-          <div className="border-t border-gray-800" />
-        </div>
-
-        {/* Direct Contact */}
-        <motion.div
-          {...fadeInUp}
-          className="mt-16 lg:mt-24 pt-12 lg:pt-16 border-t border-gray-800"
-        >
-          <p className="text-sm text-gray-500 mb-6 lg:mb-8 tracking-widest uppercase">
-            Or reach me directly
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 md:gap-16">
+          <p className="section-eyebrow">Contact</p>
+          <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <h2 className="font-display text-5xl font-medium leading-[0.98] tracking-tight md:text-7xl">
+                Have a good problem to solve<span className="text-primary">?</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
+                I’m open to conversations about backend engineering, cloud platforms, and thoughtful products. Reach out and tell me what you’re building.
+              </p>
+            </div>
             <a
-              href="mailto:bruce@banner.photography"
-              className="text-lg lg:text-xl text-gray-300 hover:text-white transition-colors underline underline-offset-4"
+              href="mailto:eniolaoluwaseyi95@gmail.com"
+              className="inline-flex w-fit items-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5 lg:col-span-4 lg:justify-self-end"
             >
-              bruce@banner.photography
+              Send me an email <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a
-              href="https://instagram.com/brucebanner"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-lg lg:text-xl text-gray-300 hover:text-white transition-colors underline underline-offset-4"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://vimeo.com/brucebanner"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-lg lg:text-xl text-gray-300 hover:text-white transition-colors underline underline-offset-4"
-            >
-              Vimeo
-            </a>
+          </div>
+          <div className="mt-10 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <a href="mailto:eniolaoluwaseyi95@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-primary">eniolaoluwaseyi95@gmail.com</a>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="https://github.com/Oluwaseyieniola" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
+                GitHub <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+              <a href="https://linkedin.com/in/oluwaseyi-ogunjinmi-405055216/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
+                LinkedIn <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </motion.div>
 
-        {/* Footer */}
-        <motion.footer
-          {...fadeInUp}
-          className="mt-24 lg:mt-32 pt-8 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          <p className="text-xs text-gray-600">
-            © {new Date().getFullYear()} Bruce Banner Photography. All rights reserved.
-          </p>
-          <p className="text-xs text-gray-600">
-            New York / London
-          </p>
-        </motion.footer>
+        <footer className="mt-8 flex flex-col gap-2 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Oluwaseyi Ogunjinmi</span>
+          <span className="font-mono uppercase tracking-[0.12em]">Software · Systems · Scale</span>
+        </footer>
       </div>
     </section>
   )

@@ -1,129 +1,62 @@
 import { motion } from 'framer-motion'
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.8, ease: 'easeOut' }
-}
+const education = [
+  {
+    degree: 'M.Sc. Network Management and Cloud Computing',
+    school: 'Middlesex University Dubai',
+    period: 'Jan 2026 — Present',
+    detail: 'Cloud computing · Distributed systems · Network security · Cybersecurity · Machine learning',
+  },
+  {
+    degree: 'B.Sc. Computer Science',
+    school: 'Bowen University, Nigeria',
+    period: 'Sep 2019 — Jul 2023',
+    detail: 'Thesis: Development of Check-outless Delivery Systems · Programmer of the Year, 2023',
+  },
+]
 
 export function Education() {
   return (
-    <section id="education" className="section-padding bg-[#0d0d0d]">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Title */}
-        <motion.div {...fadeInUp} className="mb-16">
-          <span className="text-sm text-gray-500 tracking-widest uppercase">Background</span>
-          <div className="w-6 h-px bg-gray-600 mt-2" />
+    <section id="education" className="section-padding">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          className="mb-10 md:mb-14"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55 }}
+        >
+          <p className="section-eyebrow">Education</p>
+          <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">Learning in motion.</h2>
         </motion.div>
 
-        <motion.h2
-          {...fadeInUp}
-          className="font-display text-[10vw] lg:text-section leading-none tracking-tight mb-16 lg:mb-24"
-        >
-          EDUCATION
-        </motion.h2>
-
-        {/* Education Items */}
-        <div className="space-y-16 lg:space-y-24">
-          {/* MIT */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
-            <motion.div {...fadeInUp}>
-              <img
-                src="https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="MIT Campus"
-                className="w-full h-auto grayscale"
-              />
-              <p className="mt-4 text-xs text-gray-500 tracking-widest uppercase">
-                MIT - CAMBRIDGE / USA
-              </p>
-            </motion.div>
-
-            <motion.div
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: 0.2 }}
-              className="flex items-center"
+        <div className="grid gap-4 lg:grid-cols-2">
+          {education.map((item, index) => (
+            <motion.article
+              key={item.degree}
+              className="rounded-2xl border border-border bg-card/60 p-5 md:p-7"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
-              <div>
-                <h3 className="text-xl lg:text-2xl font-light text-white mb-4">
-                  Computer Science & Visual Arts
-                </h3>
-                <p className="text-gray-400 leading-relaxed mb-4 text-sm lg:text-base">
-                  Started with algorithms, ended with apertures. Bruce's time at MIT 
-                  gave him a unique perspective on the intersection of technology 
-                  and visual storytelling that continues to influence his work today.
-                </p>
-                <p className="text-sm text-gray-500">2008 — 2012</p>
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-xs text-primary">0{index + 1}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{item.period}</span>
               </div>
-            </motion.div>
+              <h3 className="mt-7 font-display text-2xl font-medium leading-tight md:text-3xl">{item.degree}</h3>
+              <p className="mt-2 text-sm text-primary">{item.school}</p>
+              <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">{item.detail}</p>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-7">
+          <div>
+            <p className="text-sm font-medium">Python Programmer Certification</p>
+            <p className="mt-1 text-xs text-muted-foreground">New Horizon, Lagos</p>
           </div>
-
-          {/* Parsons */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
-            <motion.div
-              {...fadeInUp}
-              className="flex items-center lg:order-2"
-            >
-              <div>
-                <h3 className="text-xl lg:text-2xl font-light text-white mb-4">
-                  Photography & Visual Storytelling
-                </h3>
-                <p className="text-gray-400 leading-relaxed mb-4 text-sm lg:text-base">
-                  The decision to pursue photography full-time led Bruce to Parsons, 
-                  where he developed his signature style of documentary portraiture 
-                  and learned the fundamentals of visual narrative.
-                </p>
-                <p className="text-sm text-gray-500">2013 — 2015</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: 0.2 }}
-              className="lg:order-1"
-            >
-              <img
-                src="https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="Parsons School of Design"
-                className="w-full h-auto grayscale"
-              />
-              <p className="mt-4 text-xs text-gray-500 tracking-widest uppercase">
-                PARSONS SCHOOL OF DESIGN - NEW YORK / USA
-              </p>
-            </motion.div>
-          </div>
-
-          {/* ICP */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
-            <motion.div {...fadeInUp}>
-              <img
-                src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="International Center of Photography"
-                className="w-full h-auto grayscale"
-              />
-              <p className="mt-4 text-xs text-gray-500 tracking-widest uppercase">
-                ICP - NEW YORK / USA
-              </p>
-            </motion.div>
-
-            <motion.div
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: 0.2 }}
-              className="flex items-center"
-            >
-              <div>
-                <h3 className="text-xl lg:text-2xl font-light text-white mb-4">
-                  Documentary Photography Certificate
-                </h3>
-                <p className="text-gray-400 leading-relaxed mb-4 text-sm lg:text-base">
-                  An intensive program at ICP refined Bruce's approach to long-form 
-                  documentary projects and deepened his understanding of photographic 
-                  ethics and storytelling responsibility.
-                </p>
-                <p className="text-sm text-gray-500">2016</p>
-              </div>
-            </motion.div>
-          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">Professional certification</span>
         </div>
       </div>
     </section>

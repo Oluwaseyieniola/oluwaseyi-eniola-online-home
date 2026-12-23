@@ -2,123 +2,83 @@ import { motion } from 'framer-motion'
 
 const experiences = [
   {
-    title: 'Senior Photographer & Creative Director',
-    company: 'National Geographic',
-    location: 'Washington D.C.',
-    period: '2020 — Present',
-    description: 'Leading visual storytelling projects across five continents. Responsible for conceptualizing and executing long-form documentary series, managing a team of 8 photographers, and establishing visual guidelines for flagship publications.',
-    skills: ['Documentary Photography', 'Team Leadership', 'Art Direction', 'Visual Storytelling', 'Project Management'],
+    role: 'Technology Lead / Software Engineer',
+    company: 'Yellowfield Resources',
+    period: 'Dec 2024 — Present',
+    summary: 'Built and deployed ticketing and registration platforms for two live events, replacing manual workflows. Led the technical setup and translated stakeholder needs into software, automation, and infrastructure solutions.',
+    details: 'AWS EC2 · RDS · S3 · Docker · Terraform · GitHub Actions · IAM · CloudWatch',
   },
   {
-    title: 'Staff Photographer',
-    company: 'The New York Times',
-    location: 'New York, NY',
-    period: '2018 — 2020',
-    description: 'Covered breaking news, features, and editorial assignments for print and digital platforms. Specialized in portrait photography and human interest stories. Work featured on front page 47 times.',
-    skills: ['Editorial Photography', 'Breaking News', 'Portrait Photography', 'Deadline Management', 'Photo Editing'],
+    role: 'Software Engineer',
+    company: 'Custodian Global Consult',
+    period: 'Jan 2023 — Dec 2024',
+    summary: 'Designed REST APIs, database integrations, and automation workflows. Used Kafka and event-driven architecture for asynchronous communication and coordinated requirements for programmes across three African countries.',
+    details: 'REST APIs · Kafka · SQL · Integrations · Automation',
   },
   {
-    title: 'Creative Director',
-    company: 'Time Magazine',
-    location: 'New York, NY',
-    period: '2016 — 2018',
-    description: 'Oversaw visual direction for special issues and cover stories. Collaborated with editors to develop compelling visual narratives. Managed relationships with contributing photographers worldwide.',
-    skills: ['Creative Direction', 'Visual Strategy', 'Team Coordination', 'Brand Identity', 'Magazine Publishing'],
+    role: 'Open Source Technical Writer',
+    company: 'AppFlowy',
+    period: 'Oct 2023 — Nov 2023',
+    summary: 'Created technical documentation and developer tutorials on software engineering concepts and practical workflows.',
+    details: 'Technical documentation · Developer education',
   },
   {
-    title: 'Staff Photographer',
-    company: 'VII Photo Agency',
-    location: 'Berlin, Germany',
-    period: '2014 — 2016',
-    description: 'Worked on long-term documentary projects focusing on social issues and human rights. Assignments included coverage in conflict zones and humanitarian crises across Europe and Middle East.',
-    skills: ['Documentary', 'Conflict Photography', 'Humanitarian Coverage', 'Long-form Projects', 'Risk Assessment'],
+    role: 'Mobile App Developer Intern',
+    company: 'Techbeaver',
+    period: 'Jul 2022 — Nov 2022',
+    summary: 'Contributed Flutter and Dart features to MyItura, a healthcare-focused mobile application used in Lagos, and supported testing and iterative delivery.',
+    details: 'Flutter · Dart · Mobile development',
   },
   {
-    title: 'Junior Photographer',
-    company: 'Magnum Photos',
-    location: 'London, UK',
-    period: '2012 — 2014',
-    description: 'Assisted senior photographers on international assignments. Developed technical skills in both digital and analog photography. First solo exhibition at the agency gallery in 2013.',
-    skills: ['Analog Photography', 'Digital Processing', 'Studio Lighting', 'Archive Management', 'Exhibition Curation'],
+    role: 'Python Programmer Intern',
+    company: 'New Horizon, Lagos',
+    period: 'Jul 2021 — Sep 2021',
+    summary: 'Developed Python solutions using structured programming, scripting, and data-processing techniques.',
+    details: 'Python · Scripting · Data processing',
   },
 ]
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 1, ease: 'easeOut' }
-}
-
 export function Work() {
   return (
-    <section id="work" className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Title */}
-        <motion.div {...fadeInUp} className="mb-16">
-          <span className="text-sm text-gray-500 tracking-widest uppercase">Career</span>
-          <div className="w-6 h-px bg-gray-600 mt-2" />
+    <section id="experience" className="section-padding">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          className="mb-10 grid gap-5 md:mb-14 md:grid-cols-2 md:items-end"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55 }}
+        >
+          <div>
+            <p className="section-eyebrow">Experience</p>
+            <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">Built in the real world.</h2>
+          </div>
+          <p className="max-w-md text-sm leading-6 text-muted-foreground md:justify-self-end">
+            From live event systems to cross-border integrations, I enjoy taking work from the first requirement through to delivery.
+          </p>
         </motion.div>
 
-        <motion.h2
-          {...fadeInUp}
-          className="font-display text-[10vw] lg:text-section leading-none tracking-tight mb-16 lg:mb-24"
-        >
-          WORK<br />EXPERIENCE
-        </motion.h2>
-
-        {/* Experiences */}
-        <div className="space-y-0">
-          {experiences.map((exp, index) => (
+        <div className="border-t border-border">
+          {experiences.map((item, index) => (
             <motion.article
-              key={exp.company + exp.period}
-              initial={{ opacity: 0, y: 40 }}
+              key={`${item.company}-${item.period}`}
+              className="grid gap-4 border-b border-border py-6 md:grid-cols-12 md:gap-8 md:py-8"
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: index * 0.1 }}
-              className="border-t border-gray-800 py-8 md:py-12 lg:py-16 group"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.2) }}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-                {/* Left Column - Title & Company */}
-                <div className="lg:col-span-5">
-                  <h3 className="text-xl md:text-2xl lg:text-3xl font-light text-white mb-2">
-                    {exp.title}
-                  </h3>
-                  <p className="text-base lg:text-lg text-gray-400">
-                    {exp.company}
-                  </p>
-                  <p className="text-sm text-gray-600 mt-2">
-                    {exp.location}
-                  </p>
-                </div>
-
-                {/* Middle Column - Period */}
-                <div className="lg:col-span-2">
-                  <p className="text-sm text-gray-500 tracking-widest uppercase">
-                    {exp.period}
-                  </p>
-                </div>
-
-                {/* Right Column - Description & Skills */}
-                <div className="lg:col-span-5">
-                  <p className="text-gray-400 leading-relaxed mb-6 text-sm lg:text-base">
-                    {exp.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1 text-xs text-gray-500 border border-gray-800 rounded-full"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              <div className="md:col-span-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{item.period}</p>
+                <h3 className="mt-3 text-lg font-medium leading-snug">{item.role}</h3>
+                <p className="mt-1 text-sm text-primary">{item.company}</p>
+              </div>
+              <div className="md:col-span-8">
+                <p className="text-sm leading-6 text-muted-foreground">{item.summary}</p>
+                <p className="mt-4 font-mono text-[10px] leading-5 text-muted-foreground/80">{item.details}</p>
               </div>
             </motion.article>
           ))}
-          <div className="border-t border-gray-800" />
         </div>
       </div>
     </section>

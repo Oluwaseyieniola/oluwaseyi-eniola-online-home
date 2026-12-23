@@ -1,43 +1,90 @@
 import { motion } from 'framer-motion'
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+
+const highlights = [
+  { value: '04', label: 'years in software' },
+  { value: '02', label: 'live event platforms' },
+  { value: '03', label: 'African countries' },
+]
 
 export function Hero() {
   return (
-    <section className="relative h-screen w-full overflow-hidden">
-      {/* Background Image - Responsive */}
-      <div className="absolute inset-0 w-full h-full">
-        <img
-          src="/hero-image.jpg"
-          alt="Bruce Banner"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/40 md:bg-black/30" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 h-full flex items-end md:items-center pb-32 md:pb-0 px-4 sm:px-6 md:px-12 lg:px-16">
-        <div className="w-full max-w-5xl">
-          {/* Typography */}
+    <section id="home" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 grid-lines opacity-50" />
+      <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl flex-col justify-center px-5 pb-12 pt-20 md:px-8 lg:pb-16">
+        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            className="lg:col-span-8"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <h1 className="font-display leading-none tracking-tighter text-[15vw] sm:text-[12vw] md:text-hero">
-              <span className="block text-white">BRUCE</span>
-              <span className="block text-white">BANNER</span>
-              <span className="block text-white">PHOTOGRAPHY</span>
+            <p className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              Backend · APIs · Cloud · Distributed systems
+            </p>
+            <h1 className="font-display text-[clamp(3.75rem,8vw,7.5rem)] font-medium leading-[0.94] tracking-[-0.07em]">
+              Engineering<br />
+              what matters<span className="text-primary">.</span>
             </h1>
-            
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="mt-6 md:mt-8 text-sm sm:text-base text-white/80 max-w-sm md:max-w-md leading-relaxed"
-            >
-              Bruce was named in Aperture Magazine's prestigious "Visual 100" list, as one of the Ten Most Compelling Photographers in 2023.
-            </motion.p>
+            <p className="mt-8 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+              I’m Oluwaseyi Ogunjinmi — a software engineer who turns complex requirements into dependable products, from backend platforms to cloud infrastructure.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                Explore selected work <ArrowDownRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="mailto:eniolaoluwaseyi95@gmail.com"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+              >
+                Get in touch <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </motion.div>
+
+          <motion.aside
+            className="rounded-2xl border border-border bg-card/80 p-5 backdrop-blur-sm md:p-6 lg:col-span-4"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.18, ease: 'easeOut' }}
+            aria-label="Engineering approach"
+          >
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">How I work</span>
+              <span className="font-mono text-xs text-primary">01 / 03</span>
+            </div>
+            <div className="space-y-5 py-5">
+              {[
+                ['01', 'Understand the system', 'Requirements into clear technical decisions'],
+                ['02', 'Build for the real world', 'APIs, integrations, and resilient services'],
+                ['03', 'Ship with confidence', 'Cloud infrastructure, automation, and observability'],
+              ].map(([number, title, detail]) => (
+                <div key={number} className="flex gap-4">
+                  <span className="pt-0.5 font-mono text-xs text-primary">{number}</span>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{title}</p>
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-border pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              Currently completing an M.Sc. in cloud computing
+            </div>
+          </motion.aside>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-0 border-y border-border sm:grid-cols-3">
+          {highlights.map((item, index) => (
+            <div key={item.label} className={`flex items-baseline gap-3 py-4 ${index > 0 ? 'border-t border-border sm:border-l sm:border-t-0 sm:pl-6' : ''}`}>
+              <span className="font-display text-3xl tracking-tight text-primary">{item.value}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{item.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
