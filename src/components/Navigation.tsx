@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 const navItems = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
+  { id: 'systems', label: 'Systems' },
   { id: 'experience', label: 'Experience' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'education', label: 'Education' },
