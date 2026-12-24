@@ -79,7 +79,9 @@ export function Work() {
                 <p className="mt-1 text-sm text-primary">{item.company}</p>
               </div>
               <div className="md:col-span-8">
-                {Array.isArray(item.summary) ? (\n                  <ul className="space-y-2 text-sm leading-6 text-muted-foreground">{item.summary.map((point) => <li key={point} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" /><span>{point}</span></li>)}</ul>\n                ) : <p className="text-sm leading-6 text-muted-foreground">{item.summary}</p>}
+                {Array.isArray(item.summary) ? (
+                  <ul className="space-y-2 text-sm leading-6 text-muted-foreground">{item.summary.map((point) => <li key={point} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" /><span>{point}</span></li>)}</ul>
+                ) : <p className="text-sm leading-6 text-muted-foreground">{item.summary}</p>}
                 <p className="mt-4 font-mono text-[10px] leading-5 text-muted-foreground/80">{item.details}</p>
               </div>
             </motion.article>
