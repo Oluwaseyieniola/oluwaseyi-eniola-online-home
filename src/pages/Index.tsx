@@ -5,6 +5,7 @@ import { About } from '@/components/About'
 import { Skills } from '@/components/Skills'
 import { Work } from '@/components/Work'
 import { Projects } from '@/components/Projects'
+import { EngineeringSystems } from '@/components/EngineeringSystems'
 import { Education } from '@/components/Education'
 import { Contact } from '@/components/Contact'
 
@@ -17,6 +18,7 @@ export default function Index() {
         <Hero />
         <About />
         <Projects />
+        <EngineeringSystems />
         <Work />
         <Skills />
         <Education />

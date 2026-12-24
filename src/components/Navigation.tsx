@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Github, Linkedin } from 'lucide-react'
 
 const navItems = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
+  { id: 'systems', label: 'Systems' },
   { id: 'experience', label: 'Experience' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'education', label: 'Education' },
@@ -30,12 +31,24 @@ export function Navigation() {
 
         <div className="flex items-center gap-3">
           <a
+            href="https://github.com/Oluwaseyieniola"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            title="GitHub"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary"
+          >
+            <Github size={17} aria-hidden="true" />
+          </a>
+          <a
             href="https://linkedin.com/in/oluwaseyi-ogunjinmi-405055216/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary sm:inline-flex"
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary"
           >
-            LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+            <Linkedin size={17} aria-hidden="true" />
           </a>
           <a href="mailto:eniolaoluwaseyi95@gmail.com" className="hidden rounded-full border border-border px-4 py-2 text-xs transition-colors hover:border-primary/60 hover:text-primary md:inline-flex">
             Contact
