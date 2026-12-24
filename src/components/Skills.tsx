@@ -14,7 +14,7 @@ const skillGroups = [
     skills: ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Linux', 'Terraform', 'GitHub Actions'],
   },
   {
-    title: 'Data & machine learning',
+    title: 'Data engineering & ML',
     skills: ['MySQL', 'MongoDB', 'Kafka', 'PyTorch', 'scikit-learn', 'Feature engineering'],
   },
   {
@@ -22,7 +22,7 @@ const skillGroups = [
     skills: ['Network security', 'Vulnerability analysis', 'VPN/IPsec', 'ACLs', 'Intrusion detection', 'TCP/IP'],
   },
   {
-    title: 'Engineering practice',
+    title: 'Delivery & collaboration',
     skills: ['Technical documentation', 'Requirements analysis', 'Postman', 'Stakeholder collaboration', 'Iterative delivery'],
   },
 ]
@@ -39,7 +39,7 @@ export function Skills() {
           transition={{ duration: 0.55 }}
         >
           <p className="section-eyebrow">Technical toolkit</p>
-          <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">Tools for the full stack.</h2>
+          <h2 className="mt-5 font-display text-4xl font-medium tracking-tight md:text-6xl">A practical engineering toolkit.</h2>
         </motion.div>
 
         <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
