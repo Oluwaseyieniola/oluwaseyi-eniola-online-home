@@ -11,9 +11,9 @@ export function About() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
         >
-          <p className="section-eyebrow">A little about me</p>
+          <p className="section-eyebrow">Engineering profile</p>
           <h2 className="mt-5 font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl">
-            I care about the whole system.
+            From architecture to reliable delivery.
           </h2>
         </motion.div>
 
@@ -25,19 +25,22 @@ export function About() {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <p className="text-lg leading-8 text-foreground md:text-xl md:leading-9">
-            I’m a software engineer with four years of professional experience building APIs, integrations, automation, and cloud-hosted platforms. I work closely with stakeholders to turn business needs into software that is useful, reliable, and ready to run.
+            I’m a software engineer with 4+ years of experience across backend development, API engineering, cloud infrastructure, automation, and production technology platforms. I work across the engineering lifecycle: understanding requirements, designing systems, implementing services, and supporting deployment.
           </p>
           <p className="text-base leading-7 text-muted-foreground">
-            My work spans event-driven services, machine-learning prototypes, network security, and mobile products. I’m currently completing an M.Sc. in Network Management and Cloud Computing at Middlesex University Dubai.
+            My experience includes Go and Python services, event-driven systems, AWS infrastructure, containerisation, CI/CD, data processing, network security, and machine-learning prototypes. I enjoy engineering dependable platforms while keeping the operational and business context in view.
+          </p>
+          <p className="text-base leading-7 text-muted-foreground">
+            I’m currently pursuing an M.Sc. in Network Management and Cloud Computing at Middlesex University Dubai, deepening my focus on cloud architecture, distributed systems, and cybersecurity.
           </p>
           <div className="grid gap-3 pt-2 sm:grid-cols-2">
             <div className="rounded-xl border border-border bg-card/60 p-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Approach</span>
-              <p className="mt-2 text-sm leading-6">Practical engineering, clear communication, steady delivery.</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Engineering approach</span>
+              <p className="mt-2 text-sm leading-6">Clear system boundaries, maintainable code, automation, and measurable outcomes.</p>
             </div>
             <div className="rounded-xl border border-border bg-card/60 p-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Focus</span>
-              <p className="mt-2 text-sm leading-6">Backend systems, cloud platforms, and the details between them.</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Core interests</span>
+              <p className="mt-2 text-sm leading-6">Backend platforms, cloud engineering, distributed systems, and applied AI.</p>
             </div>
           </div>
         </motion.div>
