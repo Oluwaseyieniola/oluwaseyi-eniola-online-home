@@ -27,6 +27,7 @@ export function Hero() {
     <section id="home" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-50" />
       <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl flex-col justify-center px-5 pb-12 pt-20 md:px-8 lg:pb-16">
+        <div className="mb-2 flex justify-center lg:justify-start"><SignatureTower /></div>
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <motion.div
             className="lg:col-span-8"
@@ -63,7 +64,6 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease: 'easeOut' }}
             aria-label="Engineering capabilities"
           >
-            <SignatureTower />
             <div className="flex items-center justify-between border-b border-border pb-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Engineering focus</span>
               <span className="font-mono text-xs text-primary">01 / 03</span>
