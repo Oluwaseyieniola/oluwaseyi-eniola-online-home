@@ -17,28 +17,28 @@ const experiences = [
     role: 'Software Engineer',
     company: 'Custodian Global Consult',
     period: 'Jan 2023 — Dec 2024',
-    summary: 'Designed REST APIs, database integrations, and automation workflows. Used Kafka and event-driven architecture for asynchronous communication and coordinated requirements for programmes across three African countries.',
+    summary: ['Designed REST APIs, database integrations, and automation workflows.', 'Used Kafka and event-driven architecture for asynchronous communication.', 'Coordinated technical requirements for programmes across three African countries.'],
     details: 'REST APIs · Kafka · SQL · Integrations · Automation',
   },
   {
     role: 'Open Source Technical Writer',
     company: 'AppFlowy',
     period: 'Oct 2023 — Nov 2023',
-    summary: 'Created technical documentation and developer tutorials on software engineering concepts and practical workflows.',
+    summary: ['Created technical documentation and developer tutorials on software engineering concepts and practical workflows.'],
     details: 'Technical documentation · Developer education',
   },
   {
     role: 'Mobile App Developer Intern',
     company: 'Techbeaver',
     period: 'Jul 2022 — Nov 2022',
-    summary: 'Contributed Flutter and Dart features to MyItura, a healthcare-focused mobile application used in Lagos, and supported testing and iterative delivery.',
+    summary: ['Contributed Flutter and Dart features to MyItura, a healthcare-focused mobile application used in Lagos.', 'Supported testing and iterative delivery.'],
     details: 'Flutter · Dart · Mobile development',
   },
   {
     role: 'Python Programmer Intern',
     company: 'New Horizon, Lagos',
     period: 'Jul 2021 — Sep 2021',
-    summary: 'Developed Python solutions using structured programming, scripting, and data-processing techniques.',
+    summary: ['Developed Python solutions using structured programming, scripting, and data-processing techniques.'],
     details: 'Python · Scripting · Data processing',
   },
 ]
@@ -79,7 +79,7 @@ export function Work() {
                 <p className="mt-1 text-sm text-primary">{item.company}</p>
               </div>
               <div className="md:col-span-8">
-                <p className="text-sm leading-6 text-muted-foreground">{item.summary}</p>
+                {Array.isArray(item.summary) ? (\n                  <ul className="space-y-2 text-sm leading-6 text-muted-foreground">{item.summary.map((point) => <li key={point} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" /><span>{point}</span></li>)}</ul>\n                ) : <p className="text-sm leading-6 text-muted-foreground">{item.summary}</p>}
                 <p className="mt-4 font-mono text-[10px] leading-5 text-muted-foreground/80">{item.details}</p>
               </div>
             </motion.article>
