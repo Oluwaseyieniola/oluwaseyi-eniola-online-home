@@ -2,12 +2,17 @@ import { motion } from 'framer-motion'
 
 const experiences = [
   {
-    role: 'Technology Lead / Software Engineer',
-    company: 'Yellowfield Resources',
-    period: 'Dec 2024 — Present',
-    summary: 'Built and deployed ticketing and registration platforms for two live events, replacing manual workflows. Led the technical setup and translated stakeholder needs into software, automation, and infrastructure solutions.',
-    details: 'AWS EC2 · RDS · S3 · Docker · Terraform · GitHub Actions · IAM · CloudWatch',
-  },
+  role: 'Technology Lead / Software Engineer',
+  company: 'Yellowfield Resources',
+  period: 'Dec 2024 — Present',
+  summary: [
+    'Led the design and development of scalable technology platforms, including ticketing and registration systems for live events.',
+    'Engineered cloud infrastructure and automated deployment workflows using AWS, Docker, Terraform, and CI/CD pipelines.',
+    'Translated business requirements into reliable software architectures, automation, and infrastructure solutions.',
+    'Improved operational efficiency through cloud infrastructure management, deployment automation, and process optimisation.',
+  ],
+  details: 'AWS EC2 · RDS · S3 · Docker · Terraform · GitHub Actions · IAM · CloudWatch',
+},
   {
     role: 'Software Engineer',
     company: 'Custodian Global Consult',
