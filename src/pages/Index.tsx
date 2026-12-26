@@ -2,10 +2,10 @@ import { Navigation } from '@/components/Navigation'
 import { GrainOverlay } from '@/components/GrainOverlay'
 import { Hero } from '@/components/Hero'
 import { About } from '@/components/About'
-import { Skills } from '@/components/Skills'
 import { Work } from '@/components/Work'
 import { Projects } from '@/components/Projects'
 import { EngineeringSystems } from '@/components/EngineeringSystems'
+import { Skills } from '@/components/Skills'
 import { Education } from '@/components/Education'
 import { Contact } from '@/components/Contact'
 
@@ -17,9 +17,9 @@ export default function Index() {
       <main>
         <Hero />
         <About />
+        <Work />
         <Projects />
         <EngineeringSystems />
-        <Work />
         <Skills />
         <Education />
         <Contact />
