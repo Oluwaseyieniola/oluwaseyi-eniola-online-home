@@ -4,7 +4,6 @@ const education = [
   {
     degree: 'M.Sc. Network Management and Cloud Computing',
     school: 'Middlesex University Dubai',
-    period: 'Jan 2026 — Present',
     detail: 'Cloud computing · Distributed systems · Network security · Cybersecurity · Machine learning',
   },
   {
@@ -42,7 +41,7 @@ export function Education() {
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="font-mono text-xs text-primary">0{index + 1}</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{item.period}</span>
+                {item.period && <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{item.period}</span>}
               </div>
               <h3 className="mt-7 font-display text-2xl font-medium leading-tight md:text-3xl">{item.degree}</h3>
               <p className="mt-2 text-sm text-primary">{item.school}</p>
