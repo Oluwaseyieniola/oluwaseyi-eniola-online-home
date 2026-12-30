@@ -7,9 +7,9 @@ const experiences = [
     period: 'Dec 2024 — Present',
     summary: [
       'Led the design and development of technology platforms, including ticketing and registration systems for live events.',
-      'Engineered cloud infrastructure and automated deployment workflows using AWS, Docker, Terraform, and CI/CD pipelines.',
-      'Translated business requirements into maintainable software architectures, automation, and infrastructure solutions.',
-      'Improved operational efficiency through cloud infrastructure management, deployment automation, and process optimisation.',
+      'Built and maintained cloud infrastructure and deployment workflows using AWS, Docker, Terraform, and GitHub Actions.',
+      'Translated operational requirements into maintainable application, automation, and infrastructure solutions.',
+      'Supported reliable event operations through cloud infrastructure management, access controls, and deployment improvements.',
     ],
     details: 'AWS EC2 · RDS · S3 · Docker · Terraform · GitHub Actions · IAM · CloudWatch',
   },
@@ -18,11 +18,14 @@ const experiences = [
     company: 'Custodian Global Consult',
     period: 'Jan 2023 — Dec 2024',
     summary: [
-      'Designed REST APIs, database integrations, and automation workflows for business applications.',
-      'Used Kafka and event-driven architecture to support asynchronous communication and data processing.',
+      'Designed and developed backend services, REST APIs, database integrations, and automation workflows for business applications using Go and Python.',
+      'Contributed to data-processing systems handling more than 10TB of data and helped improve processing performance by 40%.',
+      'Supported an AWS migration that reduced recurring manual operational effort by approximately 40 hours per month.',
+      'Improved containerised delivery workflows, reducing deployment cycles from four weeks to four days.',
+      'Applied Kafka and event-driven architecture to support asynchronous service communication and data-processing workflows.',
       'Contributed to technical delivery and requirements coordination for programmes across three African countries.',
     ],
-    details: 'Go · Python · REST APIs · Kafka · SQL · Integrations · Automation',
+    details: 'Go · Python · Kafka · REST APIs · SQL · AWS · Docker · Kubernetes · Automation',
   },
   {
     role: 'Open Source Technical Writer',
@@ -57,7 +60,7 @@ export function Work() {
             <h2 className="mt-5 font-display text-5xl font-medium tracking-tight md:text-7xl">Experience that ships.</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-muted-foreground md:justify-self-end">
-            A progression through software delivery, platform engineering, and technical leadership — with a focus on taking ideas into working systems.
+            Backend development, data processing, cloud migration, and deployment automation — with measurable outcomes from production engineering work.
           </p>
         </motion.div>
 
