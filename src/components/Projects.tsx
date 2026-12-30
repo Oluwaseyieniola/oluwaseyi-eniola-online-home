@@ -1,7 +1,17 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
-const otherProjects = [
+const projects = [
+  {
+    number: '01',
+    title: 'Chain Cooperation',
+    category: 'Founder-led initiative · Food intelligence · Precision nutrition',
+    description: 'Building the foundations of a Food Intelligence and Precision Nutrition platform. Agricultural Intelligence sits at the base: connecting farm operations, traceability, crop and quality data with the wider food supply chain. The long-term direction is to connect food-system evidence with nutrition research and individual dietary context.',
+    detail: 'Agricultural intelligence · Traceability · Food systems',
+    status: 'Early-stage development',
+    link: 'https://chaincooperation.com',
+    linkLabel: 'Visit Chain Cooperation',
+  },
   {
     number: '02',
     title: 'Multi-merchant Payment Gateway',
@@ -11,8 +21,6 @@ const otherProjects = [
     status: 'Local development · API foundation',
     link: 'https://github.com/Oluwaseyieniola/Not-so-smart-contracts/tree/main/gateway',
     linkLabel: 'Explore repository',
-    image: '/images/payment-gateway-architecture.svg',
-    imageAlt: 'Architecture diagram showing merchant systems and a local dashboard connecting to a Go API and PostgreSQL',
   },
   {
     number: '03',
@@ -43,8 +51,6 @@ const otherProjects = [
     status: 'Product experience',
     link: 'https://myitura.com',
     linkLabel: 'Visit MyItura',
-    image: '/images/myitura-product.svg',
-    imageAlt: 'MyItura digital healthcare product visual showing lab tests, doctor consultations, and the Itura AI assistant',
   },
   {
     number: '06',
@@ -90,9 +96,46 @@ const otherProjects = [
   },
 ]
 
-export function Projects() {
+function ProjectTrack({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <section id="projects" className="section-padding border-y border-border bg-card/30">
+    <div className="flex shrink-0 gap-4 pr-4" aria-hidden={duplicate || undefined}>
+      {projects.map((project) => (
+        <article
+          key={project.number}
+          className="flex w-[min(82vw,420px)] shrink-0 flex-col rounded-2xl border border-border bg-background p-5 md:w-[420px] md:p-6"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs text-primary">{project.number}</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">{project.category}</span>
+          </div>
+          <h3 className="mt-6 min-h-[3.5rem] font-display text-2xl font-medium leading-tight">{project.title}</h3>
+          <p className="mt-4 flex-1 text-sm leading-6 text-muted-foreground">{project.description}</p>
+          <div className="mt-6 border-t border-border pt-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{project.detail}</p>
+            <span className="mt-3 inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">{project.status}</span>
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={duplicate ? -1 : undefined}
+                className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-foreground"
+              >
+                {project.linkLabel} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+export function Projects() {
+  const shouldReduceMotion = useReducedMotion()
+
+  return (
+    <section id="projects" className="section-padding overflow-hidden border-y border-border bg-card/30">
       <div className="mx-auto max-w-7xl">
         <motion.div
           className="mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end"
@@ -110,101 +153,23 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <motion.article
-          className="overflow-hidden rounded-3xl border border-border bg-background"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="grid lg:grid-cols-12">
-            <div className="p-6 md:p-9 lg:col-span-7 lg:p-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary">Founder-led initiative</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Food intelligence · Precision nutrition</span>
-              </div>
-              <h3 className="mt-7 font-display text-4xl font-semibold tracking-tight md:text-6xl">Chain Cooperation</h3>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-                Building the foundations of a Food Intelligence and Precision Nutrition platform. Agricultural Intelligence sits at the base: connecting farm operations, traceability, crop and quality data with the wider food supply chain. The long-term direction is to connect food-system evidence with nutrition research and individual dietary context.
-              </p>
-              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-                The initiative is in its early-stage development and partnership phase. The platform vision includes farm data interoperability, food provenance, and data-informed nutrition; these are development goals, not claims of fully deployed product capabilities.
-              </p>
-              <a href="https://chaincooperation.com" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-foreground">
-                Visit Chain Cooperation <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="border-t border-border bg-card/60 p-5 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-              <div className="rounded-2xl border border-border bg-background p-3 md:p-4">
-                <img src="/images/chain-cooperation.svg" alt="Chain Cooperation farm-to-food intelligence visual connecting agriculture, traceability, food intelligence, and precision nutrition" className="mb-4 aspect-video w-full rounded-xl border border-border object-cover" loading="lazy" />
-                <div className="rounded-xl p-2 md:p-3">
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Platform foundation</span>
-                  <span className="font-mono text-[10px] text-primary">01 / 04</span>
-                </div>
-                <div className="space-y-3 py-5">
-                  {[
-                    ['01', 'Agricultural intelligence', 'Farm operations · crop · soil · water'],
-                    ['02', 'Traceability', 'Harvest · handling · storage · distribution'],
-                    ['03', 'Food intelligence', 'Quality · provenance · food composition'],
-                  ].map(([number, title, detail]) => (
-                    <div key={number} className="flex items-start gap-3 rounded-xl border border-border bg-card/70 p-3.5">
-                      <span className="font-mono text-[10px] text-primary">{number}</span>
-                      <div>
-                        <p className="text-sm font-medium">{title}</p>
-                        <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="rounded-xl bg-primary p-4 text-primary-foreground">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.15em]">Long-term direction</span>
-                  <p className="mt-1.5 text-sm font-semibold">Precision nutrition</p>
-                  <p className="mt-1 text-xs opacity-80">Connecting food-system intelligence with human nutrition needs</p>
-                </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.article>
-
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          {otherProjects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              className="flex h-full flex-col rounded-2xl border border-border bg-background/80 p-5 md:p-6"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.06 }}
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-card/30 to-transparent md:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-card/30 to-transparent md:w-16" />
+          <div className="flex w-max">
+            <motion.div
+              className="flex"
+              animate={shouldReduceMotion ? undefined : { x: ['0%', '-50%'] }}
+              transition={shouldReduceMotion ? undefined : { duration: 75, ease: 'linear', repeat: Infinity }}
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-xs text-primary">{project.number}</span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">{project.category}</span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-medium leading-tight">{project.title}</h3>
-              {project.image && (
-                <img
-                  src={project.image}
-                  alt={project.imageAlt || `${project.title} project visual`}
-                  className="mt-4 aspect-video w-full rounded-xl border border-border bg-[#0b1424] object-cover"
-                  loading="lazy"
-                />
-              )}
-              <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{project.description}</p>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{project.detail}</p>
-                <span className="rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">{project.status}</span>
-              </div>
-              {project.link && (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-foreground">
-                  {project.linkLabel} <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              )}
-            </motion.article>
-          ))}
+              <ProjectTrack />
+              <ProjectTrack duplicate />
+            </motion.div>
+          </div>
         </div>
+        <p className="mt-5 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+          A moving index of selected work · Select a project to explore
+        </p>
       </div>
     </section>
   )
