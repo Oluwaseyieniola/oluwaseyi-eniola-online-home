@@ -8,9 +8,9 @@ const focusAreas = [
 ]
 
 const highlights = [
-  { value: '4+', label: 'years of engineering experience' },
-  { value: '10TB+', label: 'data processing experience' },
-  { value: '40%', label: 'reported processing improvement' },
+  { value: '10TB+', label: 'data processed at Custodian' },
+  { value: '40%', label: 'processing performance improvement' },
+  { value: '40h', label: 'monthly time saved through AWS migration' },
 ]
 
 export function Hero() {
@@ -25,7 +25,7 @@ export function Hero() {
           transition={{ duration: 0.5 }}
         >
           <span className="h-px w-8 bg-primary" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Software engineer · Cloud & backend systems</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Software engineer · Backend & cloud systems</p>
         </motion.div>
 
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
@@ -40,7 +40,7 @@ export function Hero() {
               <span className="italic text-primary">what’s next.</span>
             </h1>
             <p className="mt-9 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg md:leading-9">
-              I’m Oluwaseyi Ogunjinmi. I design and build dependable software — from backend services and cloud infrastructure to intelligent products that solve real operational problems.
+              I’m Oluwaseyi Ogunjinmi, a software engineer focused on backend development and cloud infrastructure. I build Go and Python services, APIs, and dependable systems that turn complex operational requirements into working software.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#projects" className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
@@ -52,7 +52,7 @@ export function Hero() {
             </div>
             <div className="mt-8 flex items-center gap-2 text-xs text-muted-foreground">
               <CheckCircle2 size={14} className="text-primary" aria-hidden="true" />
-              <span>Open to software engineering and cloud platform opportunities</span>
+              <span>Open to backend software engineering and cloud platform opportunities</span>
             </div>
           </motion.div>
 
@@ -93,7 +93,7 @@ export function Hero() {
             </div>
           ))}
         </div>
-        <p className="mt-3 max-w-3xl text-[10px] leading-5 text-muted-foreground">Selected delivery metrics from prior engineering work; project-specific context is available in the experience section.</p>
+        <p className="mt-3 max-w-3xl text-[10px] leading-5 text-muted-foreground">Selected outcomes from software engineering work at Custodian Global Consult. The experience section provides the project and delivery context.</p>
       </div>
     </section>
   )
