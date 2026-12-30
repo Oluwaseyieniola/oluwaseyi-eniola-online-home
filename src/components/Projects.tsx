@@ -4,6 +4,17 @@ import { ArrowUpRight } from 'lucide-react'
 const otherProjects = [
   {
     number: '02',
+    title: 'Multi-merchant Payment Gateway',
+    category: 'Fintech · Backend engineering · Payments',
+    description: 'A Go-based payment gateway foundation built around merchant API-key authentication, merchant-scoped payment intents, PostgreSQL persistence, and idempotent request handling. Includes request correlation, audit events, health endpoints, and an embedded local dashboard. The current implementation records and retrieves payment intents; it does not process card payments or move funds.',
+    detail: 'Go · PostgreSQL · pgx · Docker Compose · REST APIs',
+    status: 'Local development · API foundation',
+    link: 'https://github.com/Oluwaseyieniola/Not-so-smart-contracts/tree/main/gateway',
+    linkLabel: 'Explore repository',
+    image: '/images/payment-gateway-architecture.svg',
+  },
+  {
+    number: '03',
     title: 'Kubernetes AI Assistant',
     category: 'Go · Kubernetes · AI tooling',
     description: 'A Go-based project exploring an AI assistant for Kubernetes environments. It reflects an interest in combining backend engineering with practical cloud-native tooling.',
@@ -13,7 +24,7 @@ const otherProjects = [
     linkLabel: 'View source',
   },
   {
-    number: '03',
+    number: '04',
     title: 'Go OTP Package',
     category: 'Backend · Authentication · Messaging',
     description: 'A reusable Go package for generating and validating numeric or alphanumeric one-time passwords. It supports configurable expiry, in-memory OTP management, Kafka delivery, and thread-safe operations.',
@@ -23,7 +34,7 @@ const otherProjects = [
     linkLabel: 'View source',
   },
   {
-    number: '04',
+    number: '05',
     title: 'MyItura — Telemedicine Mobile App',
     category: 'Mobile engineering · Digital health',
     description: 'Contributed to a Flutter-based telemedicine application built to make healthcare services more accessible through a mobile experience. The product grew to serve more than 100,000 users.',
@@ -33,7 +44,7 @@ const otherProjects = [
     linkLabel: 'Visit MyItura',
   },
   {
-    number: '05',
+    number: '06',
     title: 'Blockchain Implementation in Go',
     category: 'Go · Blockchain · Distributed systems',
     description: 'An advanced blockchain implementation exploring core ledger and node concepts, including wallets, key pairs, nodes, transactions, UTXOs, block iteration, mining, and UTXO-set reindexing.',
@@ -43,7 +54,7 @@ const otherProjects = [
     linkLabel: 'View source',
   },
   {
-    number: '06',
+    number: '07',
     title: 'SentinelX — Cloud Detection Platform',
     category: 'Cloud engineering · Security',
     description: 'An enterprise-focused security platform in development, designed around event ingestion, detection pipelines, and AWS-native infrastructure. The current engineering work focuses on the ingestion service, data model, and repeatable deployment foundations.',
@@ -51,7 +62,7 @@ const otherProjects = [
     status: 'In development',
   },
   {
-    number: '07',
+    number: '08',
     title: 'Multi-tenant Ticketing Platform',
     category: 'Backend · SaaS architecture',
     description: 'A global ticketing and event-management platform in development, with a multi-tenant architecture for organisers, events, registrations, and operational workflows.',
@@ -59,7 +70,7 @@ const otherProjects = [
     status: 'In development',
   },
   {
-    number: '08',
+    number: '09',
     title: 'AI Network Intrusion Detection',
     category: 'Machine learning · Network security',
     description: 'Evaluated Decision Tree, Random Forest, and MLP classifiers using NSL-KDD network traffic data. The MLP experiment reached 78.34% accuracy, 97.24% precision, and 63.76% recall.',
@@ -67,7 +78,7 @@ const otherProjects = [
     status: 'Academic prototype',
   },
   {
-    number: '09',
+    number: '10',
     title: 'Enterprise LAN Design',
     category: 'Network architecture · Security',
     description: 'Designed a secure network for 60 workstations across three departments, covering topology, IP addressing, segmentation, redundancy, access control, and maintenance.',
@@ -167,6 +178,14 @@ export function Projects() {
                 <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">{project.category}</span>
               </div>
               <h3 className="mt-5 font-display text-2xl font-medium leading-tight">{project.title}</h3>
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt="Architecture diagram showing merchant systems and a local dashboard connecting to a Go API and PostgreSQL"
+                  className="mt-4 w-full rounded-xl border border-border bg-[#0b1424]"
+                  loading="lazy"
+                />
+              )}
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{project.description}</p>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{project.detail}</p>
