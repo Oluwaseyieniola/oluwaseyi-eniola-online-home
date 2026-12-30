@@ -12,6 +12,7 @@ const otherProjects = [
     link: 'https://github.com/Oluwaseyieniola/Not-so-smart-contracts/tree/main/gateway',
     linkLabel: 'Explore repository',
     image: '/images/payment-gateway-architecture.svg',
+    imageAlt: 'Architecture diagram showing merchant systems and a local dashboard connecting to a Go API and PostgreSQL',
   },
   {
     number: '03',
@@ -42,6 +43,8 @@ const otherProjects = [
     status: 'Product experience',
     link: 'https://myitura.com',
     linkLabel: 'Visit MyItura',
+    image: '/images/myitura-product.svg',
+    imageAlt: 'MyItura digital healthcare product visual showing lab tests, doctor consultations, and the Itura AI assistant',
   },
   {
     number: '06',
@@ -133,7 +136,9 @@ export function Projects() {
             </div>
 
             <div className="border-t border-border bg-card/60 p-5 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-              <div className="rounded-2xl border border-border bg-background p-5 md:p-6">
+              <div className="rounded-2xl border border-border bg-background p-3 md:p-4">
+                <img src="/images/chain-cooperation.svg" alt="Chain Cooperation farm-to-food intelligence visual connecting agriculture, traceability, food intelligence, and precision nutrition" className="mb-4 w-full rounded-xl border border-border" loading="lazy" />
+                <div className="rounded-xl p-2 md:p-3">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Platform foundation</span>
                   <span className="font-mono text-[10px] text-primary">01 / 04</span>
@@ -158,6 +163,7 @@ export function Projects() {
                   <p className="mt-1.5 text-sm font-semibold">Precision nutrition</p>
                   <p className="mt-1 text-xs opacity-80">Connecting food-system intelligence with human nutrition needs</p>
                 </div>
+                </div>
               </div>
             </div>
           </div>
@@ -181,7 +187,7 @@ export function Projects() {
               {project.image && (
                 <img
                   src={project.image}
-                  alt="Architecture diagram showing merchant systems and a local dashboard connecting to a Go API and PostgreSQL"
+                  alt={project.imageAlt || `${project.title} project visual`}
                   className="mt-4 w-full rounded-xl border border-border bg-[#0b1424]"
                   loading="lazy"
                 />
